@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dla Kingi – Ty, Ja, Nasze M4 i Cały Świat</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Great Vibes, Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'script': ['"Great Vibes"', 'cursive'],
+                        'sans': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        sunset: {
+                            amber: '#f59e0b',
+                            gold: '#fbbf24',
+                            rose: '#f43f5e',
+                            pink: '#fb7185',
+                            dark: '#0c0a0d',
+                            card: 'rgba(28, 22, 30, 0.55)',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'gradient-x': 'gradientX 8s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.5, transform: 'scale(1)' },
+                            '50%': { opacity: 0.85, transform: 'scale(1.03)' },
+                        },
+                        gradientX: {
+                            '0%, 100%': { 'background-position': '0% 50%' },
+                            '50%': { 'background-position': '100% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b080d;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(244, 63, 94, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(251, 113, 133, 0.10) 0%, transparent 50%);
+            background-attachment: fixed;
+            color: #fdf2f8;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(26, 20, 29, 0.6);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(251, 191, 36, 0.18);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(251, 113, 133, 0.45);
+            box-shadow: 0 16px 40px rgba(244, 63, 94, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Złoto-różowy gradient na tekst */
+        .text-sunset {
+            background: linear-gradient(135deg, #fde68a 0%, #fbbf24 30%, #fb7185 75%, #f43f5e 100%);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientX 7s ease infinite;
+        }
+
+        /* Unoszące się serduszka i iskry w tle */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: riseUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes riseUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.55;
+            }
+            85% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Wybuch serduszek / konfetti */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.5rem;
+            will-change: transform, opacity;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Paski BMW M */
+        .m-stripes {
+            display: inline-flex;
+            gap: 3px;
+            align-items: center;
+        }
+        .m-stripe {
+            width: 5px;
+            height: 16px;
+            transform: skewX(-20deg);
+            border-radius: 1px;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b080d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #fbbf24, #f43f5e);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-rose-500/30 selection:text-amber-200">
+
+    <!-- Kontener na unoszące się w tle serduszka i iskry -->
+    <div id="ambient-particles" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Pasek nawigacji -->
+    <nav class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-[#0b080d]/70 border-b border-amber-400/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <div class="m-stripes">
+                    <span class="m-stripe bg-sky-400"></span>
+                    <span class="m-stripe bg-blue-700"></span>
+                    <span class="m-stripe bg-rose-600"></span>
+                </div>
+                <span class="font-serif italic text-lg sm:text-xl text-amber-100 group-hover:text-amber-300 transition">Nasza Historia</span>
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm text-rose-100/80">
+                <a href="#dlaczego" class="hover:text-amber-300 transition">Dlaczego Ty</a>
+                <a href="#komplementy" class="hover:text-amber-300 transition">Przycisk Miłości</a>
+                <a href="#quiz" class="hover:text-amber-300 transition">Idealna Randka</a>
+                <a href="#kupony" class="hover:text-amber-300 transition">Kupony</a>
+                <a href="#list" class="hover:text-amber-300 transition">List</a>
+            </div>
+            <button onclick="scrollToSection('list')" class="text-xs sm:text-sm px-4 py-2 rounded-full bg-gradient-to-r from-amber-500/20 to-rose-500/20 border border-amber-400/40 text-amber-200 hover:from-amber-500/30 hover:to-rose-500/30 transition cursor-pointer">
+                Dla Ciebie, Kingo ❤️
+            </button>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+
+        <!-- 1. HERO SECTION (bez zdjęć) -->
+        <section id="hero" class="min-h-screen pt-24 pb-16 px-4 sm:px-6 flex flex-col items-center justify-center">
+            <div class="max-w-4xl w-full mx-auto text-center">
+                
+                <!-- Mała etykieta -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm text-amber-200/90 mb-6 animate-float-slow">
+                    <span>🐾</span>
+                    <span>Zachód słońca, BMW M4 i my</span>
+                    <span>🏎️</span>
+                </div>
+
+                <!-- Główny romantyczny nagłówek -->
+                <h1 class="font-script text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-sunset mb-4 leading-tight drop-shadow-lg">
+                    Dla Ciebie, Kingo ❤️
+                </h1>
+
+                <!-- Podtytuł -->
+                <p class="font-serif italic text-xl sm:text-2xl md:text-3xl text-amber-100/90 mb-8 tracking-wide">
+                    Ty, Ja, Nasze M4 i Cały Świat
+                </p>
+
+                <!-- Opis w delikatnej szklistej karcie -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto mb-10">
+                    <p class="font-serif italic text-base sm:text-lg md:text-xl text-rose-100/90 leading-relaxed">
+                        Każda chwila z Tobą, Kingo, to moja ulubiona podróż. Od spokojnych spacerów z pieskami po nocne przejażdżki bez celu — z Tobą wszystko smakuje lepiej.
+                    </p>
+                </div>
+
+                <!-- Przyciski szybkiej nawigacji -->
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <button onclick="scrollToSection('dlaczego')" 
+                            class="px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 text-white font-medium text-sm sm:text-base shadow-[0_0_25px_rgba(244,63,94,0.4)] hover:scale-105 active:scale-95 transition cursor-pointer">
+                        Zobacz, dlaczego Cię kocham ↓
+                    </button>
+                    <button onclick="scrollToSection('list')" 
+                            class="px-7 py-3.5 rounded-full glass-card text-amber-200 hover:text-white font-medium text-sm sm:text-base transition cursor-pointer">
+                        Przeczytaj list 💌
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SEKCJA "DLACZEGO CIĘ KOCHAM" (4 karty) -->
+        <section id="dlaczego" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div class="text-center mb-14 reveal">
+                <p class="text-xs uppercase tracking-[0.25em] text-amber-400 mb-2">Cztery powody (z miliona)</p>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-white">Dlaczego Cię <span class="text-sunset italic">kocham</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Karta 1 -->
+                <div class="glass-card rounded-3xl p-7 sm:p-8 transition duration-300 hover:-translate-y-2 reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-amber-500/20 border border-rose-400/30 flex items-center justify-center text-3xl mb-6">
+                        ✨
+                    </div>
+                    <h3 class="font-serif text-2xl text-amber-100 mb-3">Twój uśmiech</h3>
+                    <p class="text-sm sm:text-base text-rose-100/75 leading-relaxed">
+                        Potrafi rozjaśnić nawet najbardziej pochmurny dzień lepiej niż zachód słońca nad morzem.
+                    </p>
+                </div>
+
+                <!-- Karta 2 -->
+                <div class="glass-card rounded-3xl p-7 sm:p-8 transition duration-300 hover:-translate-y-2 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-rose-500/20 border border-amber-400/30 flex items-center justify-center text-3xl mb-6">
+                        🐾
+                    </div>
+                    <h3 class="font-serif text-2xl text-amber-100 mb-3">Twoje wielkie serce do zwierząt</h3>
+                    <p class="text-sm sm:text-base text-rose-100/75 leading-relaxed">
+                        To, jak patrzysz na psy i jak potrafisz się nimi zachwycać, tylko pokazuje, jak ciepłą i dobrą osobą jesteś.
+                    </p>
+                </div>
+
+                <!-- Karta 3 -->
+                <div class="glass-card rounded-3xl p-7 sm:p-8 transition duration-300 hover:-translate-y-2 reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500/20 via-blue-600/20 to-rose-500/20 border border-sky-400/30 flex items-center justify-center text-3xl mb-6">
+                        🏎️
+                    </div>
+                    <h3 class="font-serif text-2xl text-amber-100 mb-3">Nasz wspólny vibe</h3>
+                    <p class="text-sm sm:text-base text-rose-100/75 leading-relaxed">
+                        Nieważne, czy stoimy w korku, czy marzymy o własnym BMW M4 — przy Tobie zawsze czuję się jak w domu.
+                    </p>
+                </div>
+
+                <!-- Karta 4 -->
+                <div class="glass-card rounded-3xl p-7 sm:p-8 transition duration-300 hover:-translate-y-2 reveal" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500/20 to-rose-500/20 border border-pink-400/30 flex items-center justify-center text-3xl mb-6">
+                        🤍
+                    </div>
+                    <h3 class="font-serif text-2xl text-amber-100 mb-3">Małe rzeczy</h3>
+                    <p class="text-sm sm:text-base text-rose-100/75 leading-relaxed">
+                        Twój śmiech, sposób w jaki się przytulasz i to, że przy Tobie można być po prostu sobą.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. INTERAKTYWNY PRZYCISK MIŁOŚCI / KOMPLEMENTÓW -->
+        <section id="komplementy" class="py-20 px-4 sm:px-6 max-w-4xl mx-auto">
+            <div class="glass-card rounded-[2rem] p-8 sm:p-12 text-center relative overflow-hidden reveal">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-rose-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <p class="text-xs uppercase tracking-[0.25em] text-rose-300 mb-2">Mała dawka czułości</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-white mb-6">Przycisk <span class="text-sunset italic">Miłości</span></h2>
+
+                <!-- Wyświetlacz wylosowanej wiadomości -->
+                <div class="min-h-[120px] flex items-center justify-center px-4 py-6 rounded-2xl bg-black/30 border border-amber-400/20 mb-8">
+                    <p id="compliment-text" class="font-serif italic text-lg sm:text-2xl text-amber-100 leading-relaxed transition-opacity duration-300">
+                        Kliknij przycisk poniżej, Kingo, żeby wylosować wiadomość ode mnie ✨
+                    </p>
+                </div>
+
+                <!-- Przycisk wyzwalający wybuch serduszek -->
+                <button id="love-btn" onclick="triggerLoveButton(event)" 
+                        class="relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 text-white font-semibold text-base sm:text-lg shadow-[0_0_30px_rgba(244,63,94,0.45)] hover:shadow-[0_0_45px_rgba(251,191,36,0.6)] hover:scale-105 active:scale-95 transition duration-200 cursor-pointer">
+                    <span>❤️</span>
+                    <span>Wylosuj wiadomość</span>
+                    <span>✨</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. ROMANTYCZNY QUIZ / MINI-GRA "IDEALNA RANDKA" -->
+        <section id="quiz" class="py-20 px-4 sm:px-6 max-w-4xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <p class="text-xs uppercase tracking-[0.25em] text-amber-400 mb-2">Mini-quiz dla nas</p>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-white">Idealna <span class="text-sunset italic">randka</span></h2>
+                <p class="text-sm sm:text-base text-rose-100/70 mt-3">Odpowiedz na 3 pytania i zobacz nasz wspólny plan!</p>
+            </div>
+
+            <div class="glass-card rounded-[2rem] p-6 sm:p-10 reveal" id="quiz-container">
+                <!-- Pasek postępu -->
+                <div class="flex items-center justify-between text-xs text-amber-200/80 mb-3">
+                    <span id="quiz-step-label">Pytanie 1 z 3</span>
+                    <span id="quiz-progress-percent">33%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden mb-8">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-500" style="width: 33%;"></div>
+                </div>
+
+                <!-- Treść pytania -->
+                <div id="quiz-question-box">
+                    <h3 id="quiz-question" class="font-serif text-2xl sm:text-3xl text-white mb-6"></h3>
+                    <div id="quiz-options" class="grid grid-cols-1 gap-4"></div>
+                </div>
+
+                <!-- Ekran podsumowania -->
+                <div id="quiz-result-box" class="hidden text-center py-4">
+                    <div class="text-5xl mb-4 animate-bounce">🏆❤️</div>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-sunset mb-3">Niezależnie od wyboru — z Tobą, Kingo, każda opcja jest idealna!</h3>
+                    <p id="quiz-result-summary" class="text-sm sm:text-base text-rose-100/85 max-w-xl mx-auto mb-8 leading-relaxed"></p>
+
+                    <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-full border border-amber-400/40 text-amber-200 hover:bg-amber-400/10 text-sm transition cursor-pointer">
+                        Zagraj jeszcze raz
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INTERAKTYWNE KUPONY DO ZREALIZOWANIA (4 kupony) -->
+        <section id="kupony" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div class="text-center mb-14 reveal">
+                <p class="text-xs uppercase tracking-[0.25em] text-rose-300 mb-2">Tylko dla Kingi</p>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-white">Kupony do <span class="text-sunset italic">zrealizowania</span></h2>
+                <p class="text-sm sm:text-base text-rose-100/70 mt-3">Kliknij wybrany kupon, aby go odebrać (możesz wybrać wszystkie!).</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Kupon 1 -->
+                <div class="coupon-card glass-card rounded-3xl p-7 border-2 border-dashed border-amber-400/35 flex flex-col justify-between transition duration-300 reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-3xl">🏎️</span>
+                            <span class="coupon-badge text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">Do wykorzystania</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white mb-2">Długa przejażdżka bez celu</h3>
+                        <p class="text-sm text-rose-100/75 leading-relaxed mb-6">
+                            Ty wybierasz muzykę, ja prowadzę.
+                        </p>
+                    </div>
+                    <button onclick="redeemCoupon(this)" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-medium text-sm hover:opacity-90 active:scale-95 transition cursor-pointer">
+                        Odbierz kupon
+                    </button>
+                </div>
+
+                <!-- Kupon 2 -->
+                <div class="coupon-card glass-card rounded-3xl p-7 border-2 border-dashed border-rose-400/35 flex flex-col justify-between transition duration-300 reveal" style="transition-delay: 100ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-3xl">🐶</span>
+                            <span class="coupon-badge text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">Do wykorzystania</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white mb-2">Spacer z pieskami / wizyta w schronisku</h3>
+                        <p class="text-sm text-rose-100/75 leading-relaxed mb-6">
+                            Tyle głaskania, ile tylko chcesz.
+                        </p>
+                    </div>
+                    <button onclick="redeemCoupon(this)" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-medium text-sm hover:opacity-90 active:scale-95 transition cursor-pointer">
+                        Odbierz kupon
+                    </button>
+                </div>
+
+                <!-- Kupon 3 -->
+                <div class="coupon-card glass-card rounded-3xl p-7 border-2 border-dashed border-pink-400/35 flex flex-col justify-between transition duration-300 reveal" style="transition-delay: 200ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-3xl">🎬</span>
+                            <span class="coupon-badge text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">Do wykorzystania</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white mb-2">Wieczór filmowy</h3>
+                        <p class="text-sm text-rose-100/75 leading-relaxed mb-6">
+                            Ty wybierasz film i przekąski, zero marudzenia.
+                        </p>
+                    </div>
+                    <button onclick="redeemCoupon(this)" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-medium text-sm hover:opacity-90 active:scale-95 transition cursor-pointer">
+                        Odbierz kupon
+                    </button>
+                </div>
+
+                <!-- Kupon 4 -->
+                <div class="coupon-card glass-card rounded-3xl p-7 border-2 border-dashed border-amber-300/35 flex flex-col justify-between transition duration-300 reveal" style="transition-delay: 300ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-3xl">🌅</span>
+                            <span class="coupon-badge text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">Do wykorzystania</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white mb-2">Niespodzianka na zachód słońca</h3>
+                        <p class="text-sm text-rose-100/75 leading-relaxed mb-6">
+                            Jedno kliknięcie i jedziemy.
+                        </p>
+                    </div>
+                    <button onclick="redeemCoupon(this)" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-medium text-sm hover:opacity-90 active:scale-95 transition cursor-pointer">
+                        Odbierz kupon
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ROMANTYCZNY LIST NA KONIEC -->
+        <section id="list" class="py-24 px-4 sm:px-6 max-w-3xl mx-auto">
+            <div class="glass-card rounded-[2rem] p-8 sm:p-12 md:p-14 relative overflow-hidden reveal">
+                <div class="text-center mb-8">
+                    <span class="text-3xl">💌</span>
+                    <h2 class="font-script text-4xl sm:text-5xl text-sunset mt-2">List dla Ciebie</h2>
+                </div>
+
+                <div class="space-y-5 font-serif text-base sm:text-lg text-rose-50/90 leading-relaxed text-justify sm:text-left">
+                    <p>Kingo,</p>
+                    <p>
+                        Zrobiłem tę stronę specjalnie dla Kingi — żebyś miała miejsce, do którego zawsze możesz zajrzeć, kiedy będziesz miała gorszy dzień albo po prostu zechcesz się uśmiechnąć. Dziękuję Ci za każdą wspólną chwilę, za Twój uśmiech i za to, że sprawiasz, że nawet zwykłe dni stają się wyjątkowe.
+                    </p>
+                    <p>
+                        Wierzę, że kiedyś naprawdę staniemy razem przed naszym wymarzonym M4, z dwoma goldenami u boku, patrząc na zachód słońca. Ale najważniejsze dla mnie jest to, że niezależnie od tego, jakim autem jedziemy i dokąd — najważniejsza jest droga, którą przechodzimy razem.
+                    </p>
+                    <p class="pt-4 text-right font-script text-3xl sm:text-4xl text-amber-300">
+                        Kocham Cię, Kingo ❤️
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Stopka -->
+    <footer class="relative z-10 border-t border-amber-400/10 py-8 px-4 text-center text-xs sm:text-sm text-rose-200/60">
+        <div class="flex items-center justify-center gap-2">
+            <div class="m-stripes scale-75">
+                <span class="m-stripe bg-sky-400"></span>
+                <span class="m-stripe bg-blue-700"></span>
+                <span class="m-stripe bg-rose-600"></span>
+            </div>
+            <span>Stworzone z miłością dla Kingi ❤️</span>
+            <span>🐾</span>
+        </div>
+    </footer>
+
+    <!-- Skrypt obsługujący interakcje -->
+    <script>
+        // 1. Płynne przewijanie do sekcji
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 2. Generowanie unoszących się w tle serduszek i iskier
+        function createAmbientParticles() {
+            const container = document.getElementById('ambient-particles');
+            const symbols = ['✨', '❤️', '🧡', '💫', '🐾', '💛'];
+            const count = 22;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-particle';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 14 + 12) + 'px';
+                el.style.animationDuration = (Math.random() * 14 + 12) + 's';
+                el.style.animationDelay = (Math.random() * 12) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // 3. Przycisk Miłości z wybuchem serduszek i losowymi wiadomościami
+        const compliments = [
+            "Kocham Cię, Kingo, bardziej niż wczoraj, a mniej niż jutro.",
+            "Nasze future BMW M4 już na nas czeka — i dwa goldeny na tylnej kanapie!",
+            "Jesteś moją ulubioną osobą na całym świecie, Kingo.",
+            "Z Tobą, Kingo, nawet zwykły spacer to najlepsza randka.",
+            "Dziękuję, że jesteś przy mnie.",
+            "Twój uśmiech > wszystko inne."
+        ];
+        let lastIndex = -1;
+
+        function triggerLoveButton(event) {
+            const textEl = document.getElementById('compliment-text');
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * compliments.length);
+            } while (randomIndex === lastIndex && compliments.length > 1);
+            lastIndex = randomIndex;
+
+            textEl.style.opacity = 0;
+            setTimeout(() => {
+                textEl.textContent = compliments[randomIndex];
+                textEl.style.opacity = 1;
+            }, 220);
+
+            const rect = event.currentTarget.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+            createBurst(originX, originY, 26);
+        }
+
+        // Wybuch serduszek / konfetti
+        function createBurst(x, y, amount = 20) {
+            const symbols = ['❤️', '💖', '✨', '🧡', '🐾', '💛', '🥰'];
+            for (let i = 0; i < amount; i++) {
+                const particle = document.createElement('span');
+                particle.className = 'burst-particle';
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                document.body.appendChild(particle);
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 80 + Math.random() * 190;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 60;
+                const rot = (Math.random() - 0.5) * 360;
+
+                particle.animate([
+                    { transform: 'translate(-50%, -50%) scale(0.5) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1.25) rotate(${rot}deg)`, opacity: 0 }
+                ], {
+                    duration: 900 + Math.random() * 500,
+                    easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    fill: 'forwards'
+                }).onfinish = () => particle.remove();
+            }
+        }
+
+        // 4. Mini-quiz "Idealna randka"
+        const quizData = [
+            {
+                question: "Gdzie jedziemy najpierw naszym wymarzonym BMW M4?",
+                options: [
+                    "Nad morze na zachód słońca",
+                    "W góry na długą trasę",
+                    "Na nocną przejażdżkę po mieście"
+                ]
+            },
+            {
+                question: "Kto zajmuje tylną kanapę?",
+                options: [
+                    "Dwa golden retrievery",
+                    "Szczeniaczek + zapas smaczków",
+                    "Cała gromadka piesków"
+                ]
+            },
+            {
+                question: "Co bierzemy ze sobą?",
+                options: [
+                    "Gorącą czekoladę i playlistę",
+                    "Koc i aparat na zdjęcia",
+                    "Przede wszystkim siebie nawzajem"
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedAnswers = [];
+
+        function renderQuiz() {
+            const q = quizData[currentQuestion];
+            const progress = Math.round(((currentQuestion + 1) / quizData.length) * 100);
+            
+            document.getElementById('quiz-step-label').textContent = `Pytanie ${currentQuestion + 1} z ${quizData.length}`;
+            document.getElementById('quiz-progress-percent').textContent = `${progress}%`;
+            document.getElementById('quiz-progress-bar').style.width = `${progress}%`;
+            document.getElementById('quiz-question').textContent = q.question;
+
+            const optionsBox = document.getElementById('quiz-options');
+            optionsBox.innerHTML = '';
+
+            q.options.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left px-5 py-4 rounded-2xl bg-white/5 hover:bg-gradient-to-r hover:from-amber-500/20 hover:to-rose-500/20 border border-white/10 hover:border-amber-400/50 text-rose-50 text-sm sm:text-base transition duration-200 cursor-pointer';
+                btn.textContent = opt;
+                btn.onclick = () => handleQuizAnswer(opt);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(answer) {
+            selectedAnswers.push(answer);
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                renderQuiz();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-question-box').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result-box');
+            resultBox.classList.remove('hidden');
+
+            document.getElementById('quiz-result-summary').textContent = 
+                `Twój wybór: „${selectedAnswers[0]}”, towarzystwo: „${selectedAnswers[1]}”, a ze sobą bierzemy: „${selectedAnswers[2]}”.`;
+
+            createBurst(window.innerWidth / 2, window.innerHeight / 2, 32);
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            selectedAnswers = [];
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-question-box').classList.remove('hidden');
+            renderQuiz();
+        }
+
+        // 5. Realizacja kuponów
+        function redeemCoupon(button) {
+            const card = button.closest('.coupon-card');
+            if (card.classList.contains('redeemed')) return;
+
+            card.classList.add('redeemed', 'border-emerald-400/60', 'bg-emerald-950/25');
+            const badge = card.querySelector('.coupon-badge');
+            badge.textContent = 'Odebrany ❤️';
+            badge.className = 'coupon-badge text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+
+            button.textContent = 'Odebrany ❤️';
+            button.className = 'w-full py-3 rounded-xl bg-emerald-600/40 border border-emerald-400/40 text-emerald-200 font-medium text-sm cursor-default';
+            button.disabled = true;
+
+            const rect = button.getBoundingClientRect();
+            createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+        }
+
+        // 6. Scroll Reveal (Intersection Observer)
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Inicjalizacja po załadowaniu
+        window.addEventListener('DOMContentLoaded', () => {
+            createAmbientParticles();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
